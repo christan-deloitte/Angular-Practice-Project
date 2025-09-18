@@ -1,0 +1,13 @@
+
+nav{
+    justify-content: center;
+}
+nav>div{
+    padding: 1%;
+    
+}
+
+.active{
+    color: rgb(17, 95, 5);
+    text-decoration: underline;
+}

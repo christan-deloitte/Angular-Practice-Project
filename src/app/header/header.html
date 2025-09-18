@@ -1,0 +1,16 @@
+<nav [ngStyle]="{ color: 'blue' }" class="flex flex-row w-full cursor-pointer">
+  <div routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    Home
+  </div>
+  <div routerLink="about" routerLinkActive="active">About</div>
+  <div routerLink="counter" routerLinkActive="active">Counter</div>
+  <div>
+    Forms
+    <select aria-placeholder="Forms" (change)="handleSelect($event)">
+      <option value="forms/reactive">Reactive</option>
+      <option value="forms/template">Template</option>
+    </select>
+  </div>
+
+  <div (click)="handleLogin()">{{ loggedIn ? name : 'Login' }}</div>
+</nav>

@@ -1,0 +1,86 @@
+<h1 class="w-full text-center texl-xl p-4">Template Form</h1>
+<form
+  #userForm="ngForm"
+  (ngSubmit)="onSubmit(userForm)"
+  class="flex flex-col w-[400px] bg-[#381f81] rounded-xl mx-auto p-10 text-slate-50"
+>
+  <div class="flex flex-row items-center justify-between">
+    <label for="firstName">First Name:</label>
+    <input
+      type="text"
+      name="firstName"
+      [(ngModel)]="user.FirstName"
+      required
+      minlength="3"
+      #FirstName="ngModel"
+      class="bg-white w-1/2 ml-5 rounded-xl p-1 my-2 text-slate-800"
+    />
+  </div>
+  @if(FirstName.invalid && FirstName.touched){ @if(FirstName.errors?.['required']){
+  <small class="text-red-300">Name is Mandatory</small>} @if(FirstName.errors?.['minlength']){<small
+    class="text-red-300"
+  >
+    Name is too short. Minimum 3 characters! </small
+  >} }
+  <div class="flex flex-row items-center justify-between">
+    <label for="lastName">Last Name:</label>
+    <input
+      type="text"
+      name="lastName"
+      [(ngModel)]="user.LastName"
+      required
+      minlength="3"
+      #LastName="ngModel"
+      class="bg-white w-1/2 ml-5 rounded-xl p-1 my-2 text-slate-800"
+    />
+  </div>
+  @if(LastName.invalid && LastName.touched){ @if(LastName.errors?.['required']){
+  <small class="text-red-300">Name is Mandatory</small>} @if(LastName.errors?.['minlength']){<small
+    class="text-red-300"
+  >
+    Name is too short. Minimum 3 characters! </small
+  >} }
+  <div class="flex flex-row items-center justify-between">
+    <label for="email">Email:</label>
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="user.Email"
+      email
+      #Email="ngModel"
+      class="bg-white w-1/2 ml-5 rounded-xl p-1 my-2 text-slate-800"
+    />
+  </div>
+  @if(Email.invalid && Email.touched){ @if(Email.errors?.['required']){
+  <small class="text-red-300">Name is Mandatory</small>} @if(Email.errors?.['email']){<small
+    class="text-red-300"
+  >
+    Invalid email format! </small
+  >} }
+  <div class="flex flex-row items-center justify-between">
+    <label for="mobile">Mobile:</label>
+    <input
+      type="tel"
+      name="mobile"
+      [(ngModel)]="user.Mobile"
+      minlength="10"
+      maxlength="15"
+      class="bg-white w-1/2 ml-5 rounded-xl p-1 my-2 text-slate-800"
+      #Mobile="ngModel"
+    />
+  </div>
+  @if(Mobile.invalid && Mobile.touched){ @if(Mobile.errors?.['required']){
+  <small class="text-red-300">Name is Mandatory</small>} @if(Mobile.errors?.['minlength']){<small
+    class="text-red-300"
+  >
+    Number must be at least 10 digits </small
+  >} }
+  <button type="submit" class="bg-[#1738fa] text-white rounded-3xl p-2 my-2">Submit</button>
+  <button
+    type="reset"
+    class="bg-[#17b6fa9d] text-white rounded-3xl p-2 my-2"
+    (click)="handleReset(userForm)"
+  >
+    Reset
+  </button>
+</form>
